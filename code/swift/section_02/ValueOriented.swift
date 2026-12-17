@@ -8,7 +8,7 @@ struct Player {
 }
 
 var p1 = Player(x: 0, facing: .north)
-var p2 = p1      // Independent value copy
+var p2 = p1      // Independent logical value
 p2.x = 10
 p2.facing = .east
 

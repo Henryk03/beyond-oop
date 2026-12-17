@@ -13,6 +13,4 @@ class Asteroid extends SpaceObject {
 Asteroid a = new Asteroid();
 SpaceObject s = new Starship();
 
-// Calls collide(SpaceObject) instead 
-// of collide(Starship)!
-a.collide(s);
+a.collide(s);   // Calls collide(SpaceObject)

@@ -2,17 +2,12 @@
 \begin{frame}[noframenumbering, plain]{Roadmap}
     \large
     \begin{enumerate}
+        \setlength{\itemsep}{0.25cm}
         \item \textbf{The Limits of Classic OOP}
-        
-        \vspace{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{The Swift Paradigm Shift}}
-        
-        \vspace{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{From OOP Design to Swift in Practice}}
-        
-        \vspace{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{Trade-offs \& Conclusions}}
     \end{enumerate}
@@ -70,13 +65,11 @@
     
         \begin{column}{0.40\textwidth}
             \begin{itemize}
+                \setlength{\itemsep}{0.25cm}
                 \item Subclasses rely on \texttt{super.total()} (\$100 $\rightarrow$ \$95).
-                
-                \vspace{0.3cm}
-                
                 \item \textbf{\color{red!80!black}The Bug:} If \texttt{Order} adds +22\% tax (\texttt{price * 1.22}):
                 \begin{itemize}
-                    \item Tax runs \textbf{before} discount \& fee.
+                    \item Tax runs \textbf{before} discount and fee.
                     \item Result becomes \$117 instead of \$115.90.
                 \end{itemize}
             \end{itemize}
@@ -97,17 +90,17 @@
             
         \begin{column}{0.40\textwidth}
             \begin{itemize}
-                \item Passing object references leaks internal state across the codebase.
-                \vspace{0.25cm}
-                \item Mutating an external variable silently corrupts a \texttt{private} field.
-                \vspace{0.25cm}
-                \item Violates encapsulation without calling any setter.
+                \setlength{\itemsep}{0.25cm}
+                \item Passing object references can expose shared mutable state.
+                \item External mutations can silently modify
+                another object's internal state.
+                \item Encapsulation does not prevent mutation
+                when references are shared.
             \end{itemize}
         \end{column}
 
         \begin{column}{0.60\textwidth}
-            \vspace{0.50cm}
-            \lstinputlisting{code/java/HiddenMutableState.java}
+            \lstinputlisting{code/java/section_01/HiddenMutableState.java}
         \end{column}
         
     \end{columns}
@@ -118,19 +111,17 @@
 \begin{frame}{3. Subtyping Mismatches}
     \begin{columns}[c]
     
-        \begin{column}{0.35\textwidth}
+        \begin{column}{0.40\textwidth}
             \begin{itemize}
+                \setlength{\itemsep}{0.25cm}
                 \item Modeling ``is-a'' via inheritance can violate behavioral contracts.
-                \vspace{0.25cm}
                 \item \texttt{ReadOnlyFile} inherits \texttt{write()}, but cannot honor its expected behavior.
-                \vspace{0.25cm}
                 \item Callers must inspect concrete types or risk runtime crashes.
             \end{itemize}
         \end{column}
         
-        \begin{column}{0.65\textwidth}
-            \vspace{0.25cm}
-            \lstinputlisting{code/java/SubtypingMismatch.java}
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting{code/java/section_01/SubtypingMismatch.java}
         \end{column}
 
     \end{columns}
@@ -143,16 +134,15 @@
         
         \begin{column}{0.40\textwidth}
             \begin{itemize}
-                    \item Java uses \textbf{single dispatch}: runtime method selection depends on the receiver's actual type (\texttt{a}).
-                    \vspace{0.25cm}
-                    \item Overload resolution uses declared types, ignoring arguments' actual types.
-                    \vspace{0.25cm}
-                    \item Multi-argument dispatch requires workarounds such as Visitor or \texttt{instanceof}.
+                \setlength{\itemsep}{0.25cm}
+                \item Java uses \textbf{single dispatch}: runtime method selection depends on the receiver's actual type (\texttt{a}).
+                \item Overload resolution uses declared types, ignoring arguments' actual types.
+                \item Multi-argument dispatch requires workarounds such as Visitor or \texttt{instanceof}.
             \end{itemize}
         \end{column}
         
-        \begin{column}{0.55\textwidth}
-            \lstinputlisting{code/java/LimitedDispatch.java}
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting{code/java/section_01/LimitedDispatch.java}
         \end{column}
         
     \end{columns}
@@ -168,6 +158,8 @@
         \item we compose behavior instead of inheriting it?
         \item we define capabilities through protocols rather than class hierarchies?
     \end{itemize}
+
+    \vspace{0.25cm}
     
     The Swift programming language provides a compelling environment to explore these alternatives. 
 \end{frame}

@@ -7,7 +7,7 @@ class File {
 class ReadOnlyFile extends File {
     @Override
     void write(String data) {
-        throw new RuntimeException("Read-only");
+        throw new RuntimeException();
     }
 }
 

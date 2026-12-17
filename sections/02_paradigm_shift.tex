@@ -2,17 +2,12 @@
 \begin{frame}[noframenumbering, plain]{Roadmap}
     \large
     \begin{enumerate}
+        \setlength{\itemsep}{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{The Limits of Classic OOP}}
-        
-        \vspace{0.25cm}
         \item \textbf{The Swift Paradigm Shift}
-        
-        \vspace{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{From OOP Design to Swift in Practice}}
-        
-        \vspace{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{Trade-offs \& Conclusions}}
     \end{enumerate}
@@ -21,17 +16,18 @@
 
 %%% SLIDE 8 %%%
 \begin{frame}{A Brief Introduction to Swift}
-    Introduced by Apple in 2014 as a modern successor to Objective-C, Swift blends multiple paradigms to solve classic OOP limitations:
+    Introduced by Apple in 2014, Swift is a multi-paradigm language that combines object-oriented, functional, and protocol-oriented programming.
+
     \vspace{0.25cm}
-    
+
     \begin{itemize}
-        \item \textbf{Protocol-Oriented Programming:} Favors composition and protocol extensions over deep inheritance trees.
-        \vspace{0.25cm}
-        \item \textbf{Value Semantics:} Leverages \texttt{struct}, \texttt{enum}, and \texttt{let}/\texttt{var} for isolated copies and explicit mutability.
-        \vspace{0.25cm}
-        \item \textbf{Compile-Time Safety:} Strong static typing and optionals prevent runtime surprises and sub-typing bugs.
-        \vspace{0.25cm}
-        \item \textbf{Expressive Dispatch:} Supports protocol witnesses, generics, and exhaustive pattern matching.
+        \setlength{\itemsep}{0.25cm}
+        \item \textbf{Value-Oriented Programming (VOP):}
+        Uses \texttt{struct} and \texttt{enum} to model data with value semantics, making state changes more predictable.
+        \item \textbf{Protocol-Oriented Programming (POP):}
+        Uses \texttt{protocol} and extensions to define shared capabilities and compose behavior without deep inheritance.
+        \item \textbf{Generics and Type Safety:}
+        Express reusable algorithms with compile-time constraints while preserving type information.
     \end{itemize}
     
 \end{frame}
@@ -43,17 +39,16 @@
         
         \begin{column}{0.40\textwidth}
             \begin{itemize}
-                \item Models data by \textbf{content} rather than reference identity, using \texttt{struct} and \texttt{enum}.
-                \vspace{0.25cm}
-                \item Copies are always isolated — modifying \texttt{p2} leaves \texttt{p1} completely untouched.
-                \vspace{0.25cm}
-                \item Explicit mutability (\texttt{var} vs. \texttt{let}) guarantees safe, predictable local reasoning.
+                \setlength{\itemsep}{0.25cm}
+                \item Models data through \textbf{value semantics} rather than reference identity.
+                \item Assignment creates an independent logical value.
+                \item Mutations to value-type properties do not affect other copies.
+                \item Makes mutability explicit through \texttt{let} and \texttt{var}.
             \end{itemize}
         \end{column}
-        
-        \begin{column}{0.57\textwidth}
-        \vspace{0.25cm}
-            \lstinputlisting[language=Swift]{code/swift/ValueOriented.swift}
+
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting[language=Swift]{code/swift/section_02/ValueOriented.swift}
         \end{column}
         
     \end{columns}
@@ -66,40 +61,38 @@
         
         \begin{column}{0.40\textwidth}
             \begin{itemize}
-                \item Favors \textbf{composition} of small capabilities (\texttt{protocol}) over rigid class hierarchies.
-                \vspace{0.25cm}
-                \item Shares default behavior cleanly via \textbf{protocol extensions}.
-                \vspace{0.25cm}
-                \item Brings polymorphism to value types like \texttt{Drone} (i.e. a \texttt{struct}).
+                \setlength{\itemsep}{0.25cm}
+                \item Defines small, composable capabilities (\texttt{protocol}).
+                \item Shares default behavior via \textbf{extensions}.
+                \item Supports polymorphism for value and reference types.
+                \item Replaces rigid hierarchies with composition.
             \end{itemize}
         \end{column}
         
-        \begin{column}{0.57\textwidth}
-            \vspace{0.25cm}
-            \lstinputlisting[language=Swift]{code/swift/ProtocolOriented.swift}
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting[language=Swift]{code/swift/section_02/ProtocolOriented.swift}
         \end{column}
         
     \end{columns}
 \end{frame}
 
 
-%% SLIDE 11 %%
+%%% SLIDE 11 %%%
 \begin{frame}{Combining VOP and POP}
     \begin{columns}[c]
-        
+
         \begin{column}{0.40\textwidth}
             \begin{itemize}
-                \item \textbf{Values} hold isolated state; \textbf{protocols} compose capabilities.
-                \vspace{0.25cm}
-                \item Types adopt only what they need (\texttt{Circle} vs. \texttt{Text}).
-                \vspace{0.25cm}
-                \item \textbf{Constrained generics} (\texttt{<T: Drawable>}) enforce capabilities at compile time with static dispatch.
+                \setlength{\itemsep}{0.25cm}
+                \item \textbf{VOP:} Models independent state.
+                \item \textbf{POP:} Composes behavior through protocols.
+                \item \textbf{Generics:} Connect values and capabilities through reusable algorithms.
             \end{itemize}
         \end{column}
-        
+
         \begin{column}{0.60\textwidth}
-            \lstinputlisting[language=Swift]{code/swift/VopAndPop.swift}
+            \lstinputlisting[language=Swift]{code/swift/section_02/VopAndPop.swift}
         \end{column}
-        
+
     \end{columns}
 \end{frame}
