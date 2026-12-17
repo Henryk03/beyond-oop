@@ -84,9 +84,10 @@
         \begin{column}{0.40\textwidth}
             \begin{itemize}
                 \setlength{\itemsep}{0.25cm}
-                \item \textbf{VOP:} Models independent state.
-                \item \textbf{POP:} Composes behavior through protocols.
-                \item \textbf{Generics:} Connect values and capabilities through reusable algorithms.
+                \item \textbf{VOP:} Independent, immutable data (\texttt{Event}, \texttt{Kind}).
+                \item \textbf{POP:} Shared capabilities (\texttt{Trackable}).
+                \item \textbf{Constrained Generics:} Type-safe reuse (\texttt{send<T: Trackable>}).
+                \item \textbf{Pattern Matching:} Exhaustive \texttt{switch} on cases.
             \end{itemize}
         \end{column}
 

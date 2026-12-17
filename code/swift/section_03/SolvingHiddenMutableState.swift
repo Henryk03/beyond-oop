@@ -5,7 +5,7 @@ struct Date {
 }
 
 struct Event {
-    let start: Date // immutable
+    let start: Date // Immutable
 }
 
 var d = Date(year: 2026,

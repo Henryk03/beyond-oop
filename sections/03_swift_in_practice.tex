@@ -2,17 +2,12 @@
 \begin{frame}[noframenumbering, plain]{Roadmap}
     \large
     \begin{enumerate}
+        \setlength{\itemsep}{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{The Limits of Classic OOP}}
-        
-        \vspace{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{The Swift Paradigm Shift}}
-        
-        \vspace{0.25cm}
         \item \textbf{From OOP Design to Swift in Practice}
-        
-        \vspace{0.25cm}
         {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
         \item \textbf{Trade-offs \& Conclusions}}
     \end{enumerate}
@@ -21,16 +16,14 @@
 
 %%% SLIDE 12 %%%
 \begin{frame}{Putting the Building Blocks to Work}
-    We now have Swift's core tools: \textbf{value types}, \textbf{protocols}, and \textbf{pattern matching}. Let's revisit the four OOP problems and see how each one is solved directly:
+    We now have Swift's core tools: \textbf{value types}, \textbf{protocols}, \textbf{pattern matching} and \textbf{constrained generics}. Let's revisit the four OOP problems and see how each one is solved directly:
 
     \vspace{0.30cm}
     \begin{enumerate}
+        \setlength{\itemsep}{0.25cm}
         \item \textbf{Fragile Hierarchies} $\rightarrow$ \textit{Protocol Composition}
-        \vspace{0.25cm}
         \item \textbf{Hidden Mutable State} $\rightarrow$ \textit{Value Semantics}
-        \vspace{0.25cm}
         \item \textbf{Subtyping Mismatches} $\rightarrow$ \textit{Protocol Segregation}
-        \vspace{0.25cm}
         \item \textbf{Limited Dispatch} $\rightarrow$ \textit{Static Dispatch with Generics}
     \end{enumerate}
 \end{frame}
@@ -38,20 +31,27 @@
 
 %%% SLIDE 13 %%%
 \begin{frame}{1. Composing Behavior with Protocols}
-    \begin{columns}[T]
+    \begin{columns}[c]
 
         \begin{column}{0.40\textwidth}
-            \vspace{0.4cm}
-            \textbf{OOP Problem} \\
-            Rigid \texttt{super.total()} chains hide execution order. Adding tax breaks the result (\$117 instead of \$115.90).
+            \textbf{OOP Limitation}
+            \begin{itemize}
+                \item Rigid \texttt{super.total()} chains.
+                \item Hidden execution order.
+                \item Base-class edits break results.
+            \end{itemize}
 
-            \vspace{0.4cm}
-            \textbf{Swift Fix} \\
-            Compose small \texttt{PriceRule} values with an explicit order — no inheritance, no fragile base class.
+            \vspace{0.3cm}
+
+            \textbf{Swift Approach}
+            \begin{itemize}
+                \item Small \texttt{PriceRule} values.
+                \item Explicit execution order.
+            \end{itemize}
         \end{column}
 
-        \begin{column}{0.58\textwidth}
-            \lstinputlisting[language=Swift]{code/swift/SolvingFragileHierarchies.swift}
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting[language=Swift]{code/swift/section_03/SolvingFragileHierarchies.swift}
         \end{column}
 
     \end{columns}
@@ -60,20 +60,26 @@
 
 %%% SLIDE 14 %%%
 \begin{frame}{2. Protecting State with Value Semantics}
-    \begin{columns}[T]
+    \begin{columns}[c]
 
         \begin{column}{0.40\textwidth}
-            \vspace{0.4cm}
-            \textbf{OOP Problem} \\
-            Sharing a mutable \texttt{Date} reference lets external code silently corrupt \texttt{Event}'s private state.
+            \textbf{OOP Limitation}
+            \begin{itemize}
+                \item Shared mutable \texttt{Date} references.
+                \item Silent external state corruption.
+            \end{itemize}
 
-            \vspace{0.4cm}
-            \textbf{Swift Fix} \\
-            \texttt{struct} values copy on assignment, and \texttt{let} enforces immutability at compile time.
+            \vspace{0.3cm}
+
+            \textbf{Swift Approach}
+            \begin{itemize}
+                \item \texttt{struct} copies on assignment.
+                \item \texttt{let} enforces immutability.
+            \end{itemize}
         \end{column}
 
-        \begin{column}{0.58\textwidth}
-            \lstinputlisting[language=Swift]{code/swift/SolvingHiddenMutableState.swift}
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting[language=Swift]{code/swift/section_03/SolvingHiddenMutableState.swift}
         \end{column}
 
     \end{columns}
@@ -82,20 +88,26 @@
 
 %%% SLIDE 15 %%%
 \begin{frame}{3. Separating Capabilities with Protocols}
-    \begin{columns}[T]
+    \begin{columns}[c]
 
         \begin{column}{0.40\textwidth}
-            \vspace{0.4cm}
-            \textbf{OOP Problem} \\
-            \texttt{ReadOnlyFile} inherits \texttt{write()} from \texttt{File} and throws an exception at runtime.
+            \textbf{OOP Limitation}
+            \begin{itemize}
+                \item \texttt{ReadOnlyFile} inherits \texttt{write()}.
+                \item Throws exceptions at runtime.
+            \end{itemize}
 
-            \vspace{0.4cm}
-            \textbf{Swift Fix} \\
-            Split capabilities into focused protocols so invalid calls fail at compile time, not runtime.
+            \vspace{0.3cm}
+
+            \textbf{Swift Approach}
+            \begin{itemize}
+                \item Split into focused protocols.
+                \item Invalid calls fail at compile time.
+            \end{itemize}
         \end{column}
 
-        \begin{column}{0.58\textwidth}
-            \lstinputlisting[language=Swift]{code/swift/SolvingSubtypingMismatches.swift}
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting[language=Swift]{code/swift/section_03/SolvingSubtypingMismatches.swift}
         \end{column}
 
     \end{columns}
@@ -104,20 +116,26 @@
 
 %%% SLIDE 16 %%%
 \begin{frame}{4. Multi-Argument Dispatch with Generics}
-    \begin{columns}[T]
+    \begin{columns}[c]
 
         \begin{column}{0.40\textwidth}
-            \vspace{0.4cm}
-            \textbf{OOP Problem} \\
-            Single dispatch ignores the argument's runtime type, forcing Visitor or \texttt{instanceof} workarounds.
+            \textbf{OOP Limitation}
+            \begin{itemize}
+                \item Single dispatch ignores argument types.
+                \item Forces Visitor or \texttt{instanceof} hacks.
+            \end{itemize}
 
-            \vspace{0.4cm}
-            \textbf{Swift Fix} \\
-            Use protocols and constrained overloads so Swift resolves multiple argument types at compile time — no Visitor or \texttt{instanceof}.
+            \vspace{0.3cm}
+
+            \textbf{Swift Approach}
+            \begin{itemize}
+                \item Protocols and constrained overloads.
+                \item Resolved at compile time.
+            \end{itemize}
         \end{column}
 
-        \begin{column}{0.58\textwidth}
-            \lstinputlisting[language=Swift]{code/swift/SolvingLimitedDispatch.swift}
+        \begin{column}{0.60\textwidth}
+            \lstinputlisting[language=Swift]{code/swift/section_03/SolvingLimitedDispatch.swift}
         \end{column}
 
     \end{columns}
@@ -125,73 +143,91 @@
 
 
 %%% SLIDE 17 %%%
-\begin{frame}{Design Patterns Without the Boilerplate}
-    Notice what just happened? Classic GoF patterns disappear into Swift's core features:
+\begin{frame}{From Concrete Fixes to a Design Vocabulary}
+    Look at what changed across all four problems:
 
-    \begin{description}
+    \vspace{0.25cm}
+
+    \begin{itemize}
         \setlength{\itemsep}{0.25cm}
-        \item[Strategy Pattern] \textit{(Slide 13 — \texttt{PriceRule})}\\
-        Lightweight structs and closures (\texttt{reduce}) replace heavy interface + concrete strategy hierarchies.
+        \item \texttt{SpaceObject} became a \textbf{protocol}, not a base class.
+        \item \texttt{Asteroid}, \texttt{Starship}, \texttt{Date}, and \texttt{Event} became \textbf{structs}.
+        \item \texttt{Readable} and \texttt{Writable} separated \textbf{capabilities} instead of forcing one class hierarchy.
+        \item \texttt{Kind} became an \textbf{enum} with associated values.
+    \end{itemize}
 
-        \item[Visitor Pattern] \textit{(Slide 16 — \texttt{SpaceObject})}\\
-        Constrained overloads resolve multiple types at compile time — no double-dispatch boilerplate.
+    \vspace{0.25cm}
 
-        \item[State Pattern] \textit{(Case Study — \texttt{PowerState})}\\
-        An \texttt{enum} with associated values (\texttt{.on(level:)}, \texttt{.standby(reason:)}, \texttt{.off}) replaces entire state class trees.
-    \end{description}
+    Since we already think in UML for object-oriented design, let's formalize the exact mapping into Swift.
 \end{frame}
 
 
-
+%%% SLIDE 18 %%%
 \begin{frame}{UML to Swift: Types}
   \renewcommand{\arraystretch}{1.4}
   \footnotesize
   \begin{tabular}{l l p{6.2cm}}
     \textbf{UML Concept} & \textbf{Swift Construct} & \textbf{Guideline} \\
     \hline
-    \textbf{Concrete Class} & \texttt{struct} &
-    Default to value types. Use \texttt{class} only for shared mutable identity. \\
+    
+    \textbf{Concrete Class} & \texttt{struct} / \texttt{class} &
+    Prefer value types; use classes when reference semantics are needed. \\
 
     \textbf{Abstract Class} & \texttt{protocol} + \texttt{extension} &
-    Declare requirements in the protocol; share default methods in an extension. \\
+    Suitable for behavioral abstractions. \\
 
     \textbf{Interface} & \texttt{protocol} &
-    Define pure behavioral contracts with no stored data. \\
+    Define behavioral requirements. \\
 
     \textbf{Enumeration} & \texttt{enum} &
-    Model fixed states or choices, optionally with associated values and methods. \\
+    Represent finite states and alternatives. \\
 
-    \textbf{Attributes \& Methods} & \texttt{let}/\texttt{var}, \texttt{mutating} &
-    Default to \texttt{let} constants; mark methods that modify \texttt{self} as \texttt{mutating}. \\
+    \textbf{Attributes} & \texttt{let} / \texttt{var} &
+    Control mutability explicitly. \\
+
+    \textbf{Methods} & Instance methods &
+    Use \texttt{mutating} when modifying value-type \texttt{self}. \\
+    \hline
   \end{tabular}
+
+  \vspace{0.3cm}
+
+  \centering
+  \textit{These are design correspondences, not one-to-one translations.}
 \end{frame}
 
 
-
+%%% SLIDE 19 %%%
 \begin{frame}{UML to Swift: Relationships}
     \renewcommand{\arraystretch}{1.4}
     \footnotesize
-    \begin{tabular}{l l p{6.2cm}}
+    \begin{tabular}{l p{3.2cm} p{6.2cm}}
         \textbf{UML Relationship} & \textbf{Swift Pattern} & \textbf{Guideline} \\
         \hline
 
         \textbf{Association} & Stored properties &
-        Reference other types through properties (i.e. attributes). \\
+        Reference other types through properties. \\
 
         \textbf{Aggregation} & Protocol-typed properties &
-        Reference independently managed components. \\
+        Reference independent components. \\
 
-        \textbf{Composition} & Struct stored properties &
-        Compose types using value semantics. \\
 
-        \textbf{Inheritance} & Protocol inheritance &
-        Extend behavioral contracts through protocols. \\
+        \textbf{Composition} & Stored properties &
+        Model ownership and lifecycle explicitly. \\
+
+        \textbf{Inheritance} & Protocol or class inheritance &
+        Reuse behavioral contracts or implementation. \\
 
         \textbf{Dependency} & Function parameters &
-        Use other types transiently without storing them. \\
+        Use other types temporarily. \\
 
         \textbf{Realization} & Protocol conformance &
-        Implement protocol requirements in concrete types. \\
-
+        Implement protocol requirements. \\
+        \hline
     \end{tabular}
+
+    \vspace{0.3cm}
+
+    \centering
+    \textit{These are structural mappings; whether data is copied or shared is still up to you.}
 \end{frame}

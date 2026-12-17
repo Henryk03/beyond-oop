@@ -1,17 +1,18 @@
-protocol Drawable { func draw() }
-protocol Resizable { mutating func scale() }
+protocol Trackable { func log() }
+enum Kind { case login, error(Int) }
 
-struct Circle: Drawable, Resizable {
-    var r: Double
-    func draw() { print("Circle") }
-    mutating func scale() { r *= 2 }
+struct Event: Trackable {
+    let user: String
+    let kind: Kind
+    func log() {
+        switch kind {
+            case .login:
+                print("\(user) logged in")
+            case .error(let code):
+                print("\(user) err \(code)") 
+        }
+    } 
 }
 
-struct Text: Drawable {
-    let label: String
-    func draw() { print(label) }
-}
-
-func renderAll<T: Drawable>(_ list: [T]) {
-    list.forEach { $0.draw() }
-}
+func send<T: Trackable>(_ e: [T]) {
+    e.forEach { $0.log() } }

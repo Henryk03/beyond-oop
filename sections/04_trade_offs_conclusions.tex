@@ -1,0 +1,107 @@
+
+\begin{frame}[noframenumbering, plain]{Roadmap}
+    \large
+    \begin{enumerate}
+        \setlength{\itemsep}{0.25cm}
+        {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
+        \item \textbf{The Limits of Classic OOP}}
+        {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
+        \item \textbf{The Swift Paradigm Shift}}
+        {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
+        \item \textbf{From OOP Design to Swift in Practice}}
+        \item \textbf{Trade-offs \& Conclusions}
+    \end{enumerate}
+\end{frame}
+
+
+%%% SLIDE 2O %%%
+\begin{frame}{Trade-offs of VOP and POP}
+    \begin{columns}[c]
+
+        \begin{column}{0.48\textwidth}
+
+            \textbf{Value-Oriented Programming}
+
+            \vspace{0.2cm}
+
+            \textit{\color{green!50!black}Advantages}
+            \begin{itemize}
+                \item Predictable value semantics.
+                \item Explicit mutation (\texttt{let}/\texttt{var}).
+                \item No accidental state sharing.
+            \end{itemize}
+
+            \vspace{0.2cm}
+
+            \textit{\color{red!80!black}Limitations}
+            \begin{itemize}
+                \item Reference semantics are still needed for shared identity.
+                \item Stored class references can still leak mutable state.
+            \end{itemize}
+
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+
+            \textbf{Protocol-Oriented Programming}
+
+            \vspace{0.2cm}
+
+            \textit{\color{green!50!black}Advantages}
+            \begin{itemize}
+                \item Composition over inheritance.
+                \item Focused, separated capabilities.
+                \item Default behavior via extensions.
+            \end{itemize}
+
+            \vspace{0.2cm}
+
+            \textit{\color{red!80!black}Limitations}
+            \begin{itemize}
+                \item Does not model ownership or lifecycle automatically.
+                \item Over-splitting into many protocols adds design overhead.
+            \end{itemize}
+
+        \end{column}
+
+    \end{columns}
+\end{frame}
+
+
+%%% SLIDE 21 %%%
+\begin{frame}{Beyond Swift: Take-Home Message}
+    Value- and protocol-oriented design is a \textbf{mindset}, not a Swift-only feature:
+
+    \vspace{0.3cm}
+
+    \begin{itemize}
+        \setlength{\itemsep}{0.25cm}
+        \item \textbf{Rust:} \texttt{struct}, \texttt{enum}, and \texttt{trait}s enforce ownership and composition at compile time.
+        \item \textbf{Haskell:} Algebraic data types and type classes separate pure data from behavior.
+        \item \textbf{Python:} \texttt{dataclass(frozen=True)} and \texttt{typing.Protocol} bring immutable values and structural contracts to dynamic code.
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    \centering
+    \textit{Don't default to class hierarchies---model \textbf{data as values} and \textbf{behavior as small contracts}, whatever language you use.}
+\end{frame}
+
+
+%%% THANK YOU %%%
+\begin{frame}[plain, c]
+    \centering
+
+    {\Huge \textbf{Thank you for your attention!}}
+
+    \vspace{0.5cm}
+
+    {\large Any questions?}
+\end{frame}
+
+
+%%% BIBLIOGRAPHY %%%
+\begin{frame}[plain, noframenumbering, allowframebreaks]{References}
+    \nocite{*}
+    \printbibliography[heading=none]
+\end{frame}
