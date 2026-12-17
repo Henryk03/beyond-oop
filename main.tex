@@ -1,0 +1,60 @@
+\documentclass[aspectratio=169, 12pt]{beamer}
+\usetheme{metropolis}
+
+\metroset{block=fill}
+
+\usepackage{svg}
+
+\usepackage{listings}
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\scriptsize,
+    backgroundcolor=\color{black!5},
+    frame=single,
+    rulecolor=\color{black!15},
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    framesep=4pt,
+    showstringspaces=false,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!45!black}\itshape,
+    stringstyle=\color{orange!70!black}
+}
+
+\lstdefinelanguage{Swift}{
+    keywords={
+        struct, 
+        class, 
+        enum, 
+        protocol, 
+        extension, 
+        func, 
+        var, 
+        let, 
+        if, 
+        else, 
+        return, 
+        mutating,
+        any,
+        case
+        },
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]"
+}
+
+\usepackage[backend=biber, style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\begin{document}
+
+\include{sections/00_title}
+\include{sections/01_oop_limits}
+\include{sections/02_paradigm_shift}
+\include{sections/03_swift_in_practice}
+\include{sections/04_trade_offs_conclusions}
+
+\end{document}

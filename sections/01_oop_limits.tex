@@ -1,0 +1,173 @@
+
+\begin{frame}[noframenumbering, plain]{Roadmap}
+    \large
+    \begin{enumerate}
+        \item \textbf{The Limits of Classic OOP}
+        
+        \vspace{0.25cm}
+        {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
+        \item \textbf{The Swift Paradigm Shift}}
+        
+        \vspace{0.25cm}
+        {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
+        \item \textbf{From OOP Design to Swift in Practice}}
+        
+        \vspace{0.25cm}
+        {\setbeamercolor{enumerate item}{fg=lightgray}\color{lightgray}
+        \item \textbf{Trade-offs \& Conclusions}}
+    \end{enumerate}
+\end{frame}
+
+
+%%% SLIDE 1 %%%
+\begin{frame}{The Dominance of Object-Oriented Programming}
+    Introduced in the 1960s and popularized in the 1990s with the birth of Java, Object-Oriented Programming has been a dominant paradigm for decades.
+    
+    \begin{itemize}
+        \item \textbf{Objects} encapsulate state and behavior.
+        \item \textbf{Classes} define reusable, hierarchical abstractions.
+        \item \textbf{Inheritance} enables code reuse and specialization.
+        \item \textbf{Polymorphism} allows a unified interface for different underlying types.
+    \end{itemize}
+
+    \vspace{0.4cm}
+    While elegant at small scale, each pillar introduces friction as systems grow...
+\end{frame}
+
+
+%%% SLIDE 2 %%%
+\begin{frame}{The Downsides of Object-Oriented Programming}
+    At scale, those same four mechanisms create structural liabilities:
+    
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \begin{block}{1. Fragile Hierarchies}
+                \small Classes lock behavior into rigid blueprints, tightly coupling base and derived code.
+            \end{block}
+            \vspace{0.35cm}
+            \begin{block}{3. Subtyping Mismatches}
+                \small Inheritance forces rigid ``is-a'' hierarchies that often break behavioral contracts.
+            \end{block}
+        \end{column}
+        
+        \begin{column}{0.46\textwidth}
+            \begin{block}{2. Hidden Mutable State}
+                \small Objects bundle mutable state behind shared references, causing unexpected side effects.
+            \end{block}
+            \vspace{0.35cm}
+            \begin{block}{4. Limited Dispatch}
+                \small Polymorphism relies on single dispatch, restricting behavior to one receiver object.
+            \end{block}
+        \end{column}
+    \end{columns}
+    
+\end{frame}
+
+
+%%% SLIDE 3 %%%
+\begin{frame}{1. Fragile Hierarchies}
+    \begin{columns}[c]
+    
+        \begin{column}{0.40\textwidth}
+            \begin{itemize}
+                \item Subclasses rely on \texttt{super.total()} (\$100 $\rightarrow$ \$95).
+                
+                \vspace{0.3cm}
+                
+                \item \textbf{\color{red!80!black}The Bug:} If \texttt{Order} adds +22\% tax (\texttt{price * 1.22}):
+                \begin{itemize}
+                    \item Tax runs \textbf{before} discount \& fee.
+                    \item Result becomes \$117 instead of \$115.90.
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.60\textwidth}
+            \centering
+            \includesvg[width=0.80\textwidth, height=0.80\textheight]{assets/fragile_hierarchy.svg}
+        \end{column}
+        
+    \end{columns}
+\end{frame}
+
+
+%%% SLIDE 4 %%%
+\begin{frame}{2. Hidden Mutable State}
+    \begin{columns}[c]
+            
+        \begin{column}{0.40\textwidth}
+            \begin{itemize}
+                \item Passing object references leaks internal state across the codebase.
+                \vspace{0.25cm}
+                \item Mutating an external variable silently corrupts a \texttt{private} field.
+                \vspace{0.25cm}
+                \item Violates encapsulation without calling any setter.
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.60\textwidth}
+            \vspace{0.50cm}
+            \lstinputlisting{code/java/HiddenMutableState.java}
+        \end{column}
+        
+    \end{columns}
+\end{frame}
+
+
+%%% SLIDE 5 %%%
+\begin{frame}{3. Subtyping Mismatches}
+    \begin{columns}[c]
+    
+        \begin{column}{0.35\textwidth}
+            \begin{itemize}
+                \item Modeling ``is-a'' via inheritance can violate behavioral contracts.
+                \vspace{0.25cm}
+                \item \texttt{ReadOnlyFile} inherits \texttt{write()}, but cannot honor its expected behavior.
+                \vspace{0.25cm}
+                \item Callers must inspect concrete types or risk runtime crashes.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.65\textwidth}
+            \vspace{0.25cm}
+            \lstinputlisting{code/java/SubtypingMismatch.java}
+        \end{column}
+
+    \end{columns}
+\end{frame}
+
+
+%%% SLIDE 6 %%%
+\begin{frame}{4. Limited Dispatch}
+    \begin{columns}[c]
+        
+        \begin{column}{0.40\textwidth}
+            \begin{itemize}
+                    \item Java uses \textbf{single dispatch}: runtime method selection depends on the receiver's actual type (\texttt{a}).
+                    \vspace{0.25cm}
+                    \item Overload resolution uses declared types, ignoring arguments' actual types.
+                    \vspace{0.25cm}
+                    \item Multi-argument dispatch requires workarounds such as Visitor or \texttt{instanceof}.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.55\textwidth}
+            \lstinputlisting{code/java/LimitedDispatch.java}
+        \end{column}
+        
+    \end{columns}
+\end{frame}
+
+
+%%% SLIDE 7 %%%
+\begin{frame}{Can We Design Software Without Classes?}
+    Object-Oriented Design feels natural for many real-life problems, but each of its pain points suggests an alternative. What if:
+    
+    \begin{itemize}
+        \item we model the data as values rather than objects with identity?
+        \item we compose behavior instead of inheriting it?
+        \item we define capabilities through protocols rather than class hierarchies?
+    \end{itemize}
+    
+    The Swift programming language provides a compelling environment to explore these alternatives. 
+\end{frame}
